@@ -1,0 +1,492 @@
+/* =========================================================
+   CABINA · ESTÉTICA NUEVA (diciembre 2026)
+   Hoja compartida de la web nueva: blanca, editorial, muy sobria.
+   Referencias: maqueta «MacBook Pro 14" – 2» en Figma, moodboard y SSENSE.
+   La página antigua (higiene-facial.html) sigue con estilos.css
+   hasta que la pasemos a este diseño.
+   ========================================================= */
+
+/* Fuentes de pago: archivos en fuentes/ (no se suben a GitHub).
+   Sin ellas se ve Helvetica/Arial y Times New Roman, que se parecen bastante.
+   ⚠️ Los nombres de archivo son una propuesta: renombra tus archivos así
+   o cambia aquí la ruta. */
+@font-face {
+  font-family: "Sequel Sans";
+  src: url("fuentes/sequel-sans-book-display.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Times Eighteen";
+  src: url("fuentes/times-eighteen-roman.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* =========================================================
+   1. VARIABLES
+   ========================================================= */
+:root {
+  color-scheme: light;        /* esta web es blanca: sin modo oscuro aparte */
+
+  /* Color */
+  --fondo: #ffffff;
+  --tinta: #000000;
+  --tinta-suave: #6b6b6b;     /* notas y textos secundarios (contraste 5,3:1 sobre blanco) */
+  --linea: #000000;           /* la línea fuerte que abre cada bloque, como en la maqueta */
+  --linea-suave: #d4d4d4;     /* separadores finos dentro de listas y paneles */
+  --velo: rgb(0 0 0 / 0.35);  /* fondo oscurecido detrás del panel «Saber más» */
+
+  /* Tipografías */
+  --sans: "Sequel Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Times Eighteen", "Times New Roman", Times, serif;
+
+  /* JERARQUÍA: solo estos cuatro tamaños en toda la web.
+     El título mide 1,6 veces el texto, como dice el brand book (≈1,8).
+       --texto      Times · párrafos, notas, «Nuevos Clientes»
+       --etiqueta   Sequel en MAYÚSCULAS · menú, botones, duración, pie
+       --titulo     Sequel en MAYÚSCULAS · logo, títulos, nombres y precios
+       --entradilla Times grande · solo la frase de arriba de cada página */
+  --texto: 15px;
+  --etiqueta: 13px;
+  --titulo: clamp(20px, 1.6vw, 24px);
+  --entradilla: clamp(26px, 2.65vw, 40px);
+  --espaciado-sans: 0.05em;   /* letras de Sequel algo abiertas (1,2 px a 24 px) */
+
+  /* Medidas */
+  --margen: clamp(16px, 2.05vw, 31px);    /* 31 px a los lados en un portátil de 1512 px */
+  --ancho-max: 1600px;
+  --ancho-texto: 570px;                   /* caja de cada tarjeta: no se estira más */
+  --alto-cabecera: 56px;
+  --aire-bloques: clamp(88px, 9.3vw, 140px);  /* entre bloques: 140 px en la maqueta */
+
+  /* Espacios dentro de los bloques (solo estos) */
+  --espacio-xs: 8px;
+  --espacio-s: 16px;
+  --espacio-m: 24px;
+  --espacio-l: 40px;
+  --espacio-xl: 56px;
+
+  /* Movimiento */
+  --curva: cubic-bezier(0.25, 0.6, 0.3, 1);   /* arranque suave y frenada larga */
+  --tiempo-panel: 0.6s;
+  --tiempo-aparecer: 1.1s;
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-padding-top: calc(var(--alto-cabecera) + var(--espacio-m)); }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--serif);
+  font-size: var(--texto);
+  line-height: 1.18;
+  text-wrap: pretty;          /* nunca una palabra sola en la última línea */
+  -webkit-font-smoothing: antialiased;
+}
+
+p, li, dd, h1, h2, h3 { text-wrap: pretty; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { font-weight: 400; }   /* aquí nada va en negrita */
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+/* Foco visible para quien navega con teclado */
+:focus-visible { outline: 1px solid var(--tinta); outline-offset: 3px; }
+
+/* Texto solo para lectores de pantalla */
+.solo-lectores {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Contenedor: márgenes estrechos y ancho máximo */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+/* ---------- Estilos de letra reutilizables ---------- */
+.etiqueta {
+  font-family: var(--sans);
+  font-size: var(--etiqueta);
+  line-height: 1.13;
+  letter-spacing: var(--espaciado-sans);
+  text-transform: uppercase;
+}
+.titulo {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: var(--titulo);
+  line-height: 1.25;
+  letter-spacing: var(--espaciado-sans);
+  text-transform: uppercase;
+}
+.entradilla {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--entradilla);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  max-width: 26em;            /* 1051 px a 40 px, como en la maqueta */
+}
+.suave { color: var(--tinta-suave); }
+
+/* =========================================================
+   3. BOTONES EN PASTILLA
+   Negro con texto blanco (acción principal: «Reserva»)
+   y con contorno (secundaria: «Saber más»). Al pasar el ratón se invierten.
+   ========================================================= */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 114px;
+  min-height: 40px;           /* 114 × 40 en la maqueta */
+  padding: 0 var(--espacio-m);
+  border: 1px solid var(--tinta);
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--fondo);
+  font-family: var(--sans);
+  font-size: var(--etiqueta);
+  letter-spacing: var(--espaciado-sans);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+.boton:hover { background: var(--fondo); color: var(--tinta); }
+.boton-contorno { background: var(--fondo); color: var(--tinta); }
+.boton-contorno:hover { background: var(--tinta); color: var(--fondo); }
+
+/* Fila de botones: 12 px entre ellos */
+.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Enlace de texto subrayado (dentro de párrafos) */
+.enlace { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.enlace:hover { text-decoration: none; }
+
+/* =========================================================
+   4. CABECERA
+   Fija y blanca. En ordenador: enlaces a la izquierda, logo «CBN–BCN»
+   en el centro, idioma y Contacto a la derecha. En móvil: «Menú», logo e idioma.
+   ========================================================= */
+.cabecera {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  background: var(--fondo);
+}
+.cabecera-barra {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--alto-cabecera);
+}
+.cabecera a { text-decoration: none; }
+.cabecera a:hover,
+.cabecera a[aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; }
+
+.logo { grid-column: 2; font-family: var(--sans); font-size: var(--titulo); letter-spacing: var(--espaciado-sans); }
+
+.nav-izquierda { display: flex; gap: var(--espacio-xl); }
+.cabecera-derecha {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xl);
+}
+
+/* Selector de idioma: un <details> que se despliega sin JavaScript */
+.idioma { position: relative; }
+.idioma summary {
+  display: flex; align-items: center; gap: 6px;
+  list-style: none; cursor: pointer;
+}
+.idioma summary::-webkit-details-marker { display: none; }
+.idioma svg { transition: transform 0.25s; }
+.idioma[open] svg { transform: rotate(180deg); }
+.idioma ul {
+  position: absolute; right: 0; top: calc(100% + var(--espacio-xs));
+  display: grid; gap: var(--espacio-xs);
+  padding: var(--espacio-s);
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+}
+
+/* Botón «Menú»: solo en móvil */
+.menu-boton {
+  display: none;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  justify-self: start;
+}
+.menu-cerrar { display: none; }
+.solo-movil { display: none; }
+
+@media (max-width: 899px) {
+  .menu-boton { display: block; }
+  .cabecera nav { display: contents; }   /* el <nav> no ocupa sitio en la rejilla: su lista es el panel */
+  .solo-ordenador { display: none; }
+  .solo-movil { display: block; }
+
+  /* El menú es un panel blanco bajo la barra */
+  .nav-izquierda {
+    position: absolute;
+    inset: var(--alto-cabecera) 0 auto;
+    flex-direction: column;
+    gap: 0;
+    padding: var(--espacio-s) var(--margen) var(--espacio-l);
+    background: var(--fondo);
+    border-bottom: 1px solid var(--linea);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s;
+  }
+  .nav-izquierda li { border-bottom: 1px solid var(--linea-suave); }
+  .nav-izquierda a { display: block; padding: var(--espacio-s) 0; font-size: var(--titulo); }
+
+  .cabecera[data-menu="abierto"] .nav-izquierda {
+    visibility: visible; opacity: 1; transform: none;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .cabecera[data-menu="abierto"] .menu-abrir { display: none; }
+  .cabecera[data-menu="abierto"] .menu-cerrar { display: inline; }
+}
+
+/* =========================================================
+   5. BLOQUES
+   ========================================================= */
+main { padding-top: var(--alto-cabecera); }
+
+.bloque { padding-top: var(--aire-bloques); }
+
+/* La línea negra a todo el ancho que abre cada bloque */
+.bloque-linea { border-top: 1px solid var(--linea); padding-top: var(--espacio-m); }
+
+/* Introducción de un bloque: etiqueta, título y texto, en la mitad izquierda */
+.intro { display: grid; gap: var(--espacio-xs); max-width: var(--ancho-texto); }
+.intro .titulo { margin-bottom: var(--espacio-xs); }
+.intro p + p { margin-top: var(--espacio-xs); }
+
+/* ---------- Entrada de la página ---------- */
+.entrada { padding-top: 1px; }   /* la frase va pegada a la cabecera, como en la maqueta */
+.entrada-foto {
+  width: 57%;                 /* 828 de 1450 px */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-top: var(--aire-bloques);
+}
+@media (max-width: 899px) {
+  .entrada-foto { width: 100%; }
+}
+
+/* =========================================================
+   6. TARJETAS DE TRATAMIENTO
+   Dos columnas en ordenador (como la maqueta), una en móvil.
+   Cada tarjeta: etiqueta, nombre y precio en una fila, texto,
+   y abajo la duración a la izquierda y los botones a la derecha.
+   ========================================================= */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-xl) var(--margen);
+}
+.rejilla-tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-s);
+  max-width: var(--ancho-texto);
+}
+.tarjeta-cabeza { display: grid; gap: 2px; }
+.tarjeta-nombre {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espacio-s);
+}
+.tarjeta-pie {
+  margin-top: auto;           /* empuja el pie abajo: botones alineados entre tarjetas */
+  padding-top: var(--espacio-xs);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-s);
+}
+
+/* Debajo de la línea y antes de las tarjetas */
+.intro + .rejilla { margin-top: var(--espacio-xl); }
+
+@media (max-width: 1099px) {
+  .rejilla-tres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  .rejilla, .rejilla-tres { grid-template-columns: 1fr; gap: var(--espacio-xl); }
+}
+
+/* ---------- Complementos: lista con líneas finas ---------- */
+.lista { margin-top: var(--espacio-xl); border-top: 1px solid var(--linea-suave); }
+.lista-fila {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-xs) var(--margen);
+  padding: var(--espacio-m) 0;
+  border-bottom: 1px solid var(--linea-suave);
+}
+.lista-fila dd {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-l);
+}
+.lista-fila dd p { max-width: var(--ancho-texto); }
+@media (max-width: 899px) {
+  .lista-fila { grid-template-columns: 1fr; }
+}
+
+/* ---------- Regala Cabina: pastillas de opción ----------
+   Son botones de radio de verdad, con aspecto de pastilla.
+   La descripción que se ve cambia según la opción marcada (con :has, sin JS) */
+.opciones { display: flex; flex-wrap: wrap; gap: var(--espacio-xs); border: 0; padding: 0; margin: 0; }
+.opcion input { position: absolute; opacity: 0; }
+.opcion span {
+  display: inline-flex; align-items: center;
+  min-height: 32px; padding: 0 var(--espacio-s);
+  border: 1px solid var(--tinta); border-radius: 999px;
+  font-family: var(--sans); font-size: var(--etiqueta);
+  letter-spacing: var(--espaciado-sans); text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+.opcion input:checked + span { background: var(--tinta); color: var(--fondo); }
+.opcion input:focus-visible + span { outline: 1px solid var(--tinta); outline-offset: 3px; }
+
+.texto-opcion { display: none; }
+.tarjeta:has(input[value="pv"]:checked) .texto-opcion[data-opcion="pv"],
+.tarjeta:has(input[value="consulta"]:checked) .texto-opcion[data-opcion="consulta"],
+.tarjeta:has(input[value="glow"]:checked) .texto-opcion[data-opcion="glow"],
+.tarjeta:has(input[value="lift"]:checked) .texto-opcion[data-opcion="lift"] { display: block; }
+
+/* ---------- Notas finales (reservas, precios) ---------- */
+.notas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio-m) var(--margen); }
+.notas > div { display: grid; gap: var(--espacio-xs); max-width: var(--ancho-texto); align-content: start; }
+@media (max-width: 899px) { .notas { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   7. PIE
+   ========================================================= */
+.pie { padding-block: var(--aire-bloques) var(--espacio-l); }
+.pie-columnas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-l) var(--margen);
+  border-top: 1px solid var(--linea);
+  padding-top: var(--espacio-m);
+}
+.pie-columnas ul { display: grid; gap: var(--espacio-xs); align-content: start; }
+.pie a { text-decoration: none; }
+.pie a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pie-legal { margin-top: var(--espacio-xl); }
+@media (max-width: 899px) {
+  .pie-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* =========================================================
+   8. PANEL «SABER MÁS»
+   Un <dialog> que entra desde la derecha (como el carrito de SSENSE).
+   Se cierra con «Cerrar», con Esc o pulsando fuera.
+   ========================================================= */
+.panel {
+  margin: 0 0 0 auto;         /* pegado a la derecha */
+  width: min(560px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--linea);
+  background: var(--fondo);
+  color: var(--tinta);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  /* Animación de entrada y salida */
+  transform: translateX(100%);
+  transition:
+    transform var(--tiempo-panel) var(--curva),
+    overlay var(--tiempo-panel) allow-discrete,
+    display var(--tiempo-panel) allow-discrete;
+}
+.panel[open] { transform: none; }
+@starting-style { .panel[open] { transform: translateX(100%); } }
+
+.panel::backdrop {
+  background: var(--velo);
+  opacity: 0;
+  transition:
+    opacity var(--tiempo-panel) var(--curva),
+    overlay var(--tiempo-panel) allow-discrete,
+    display var(--tiempo-panel) allow-discrete;
+}
+.panel[open]::backdrop { opacity: 1; }
+@starting-style { .panel[open]::backdrop { opacity: 0; } }
+
+.panel-barra {
+  position: sticky; top: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  height: var(--alto-cabecera);
+  padding-inline: var(--margen);
+  background: var(--fondo);
+}
+.panel-cerrar {
+  padding: 0; border: 0; background: none; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.panel-cerrar:hover { text-decoration: none; }
+
+.panel-cuerpo { padding: var(--espacio-l) var(--margen) var(--espacio-xl); display: grid; gap: var(--espacio-l); }
+.panel-cuerpo header { display: grid; gap: var(--espacio-xs); }
+.panel-cuerpo dl { display: grid; gap: var(--espacio-m); }
+.panel-cuerpo dl > div {
+  display: grid; gap: var(--espacio-xs);
+  padding-top: var(--espacio-s);
+  border-top: 1px solid var(--linea-suave);
+}
+.panel-cuerpo dd { display: grid; gap: var(--espacio-s); }
+
+/* Con el panel abierto, la página de detrás no se desplaza */
+html:has(.panel[open]) { overflow: hidden; }
+
+/* =========================================================
+   9. APARICIÓN AL HACER SCROLL (tratamientos.js)
+   Cada bloque sube un poco y se funde cuando asoma. Solo una vez.
+   ========================================================= */
+.aparece { opacity: 0; transform: translateY(40px); }
+.aparece.visible {
+  opacity: 1; transform: none;
+  transition: opacity var(--tiempo-aparecer) ease-in-out, transform var(--tiempo-aparecer) var(--curva);
+}
+
+/* Quien prefiere menos movimiento: nada se mueve */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, *::backdrop {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .aparece { opacity: 1; transform: none; }
+}

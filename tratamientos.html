@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<!--
+  PÁGINA DE TRATAMIENTOS (estética nueva)
+  ---------------------------------------
+  Maqueta: Figma, «MacBook Pro 14" – 2». Estilos en cabina.css; comportamiento en tratamientos.js.
+  Orden: cabecera · entrada (frase + foto) · nuevos clientes · faciales correctivos ·
+  complementos · faciales flash · cada caso, su estrategia · regala · notas · pie ·
+  y al final, los paneles «Saber más» (están escondidos hasta que pulsas el botón).
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tratamientos · Cabina, facialismo funcional en Barcelona</title>
+  <meta name="description" content="En Cabina primero evaluamos lo que tu piel necesita y después diseñamos una estrategia a medida. Primera visita, faciales correctivos, flash y tarjetas regalo.">
+  <link rel="stylesheet" href="cabina.css">
+</head>
+
+<body>
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="cabecera">
+    <div class="contenedor cabecera-barra">
+      <!-- Solo en móvil: abre y cierra el menú -->
+      <button class="menu-boton etiqueta" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-abrir">Menú</span><span class="menu-cerrar">Cerrar</span>
+      </button>
+
+      <nav aria-label="Principal">
+        <ul class="nav-izquierda etiqueta" id="menu-principal">
+          <li><a href="tratamientos.html" aria-current="page">Tratamientos</a></li>
+          <li><a href="#">Equipo</a></li>
+          <li><a href="#">Reserva</a></li>
+          <li class="solo-movil"><a href="#">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <a class="logo" href="#" aria-label="Cabina Barcelona, inicio">CBN–BCN</a>
+
+      <div class="cabecera-derecha etiqueta">
+        <!-- Idioma: ES es el actual; los demás enlaces van a # hasta que existan -->
+        <details class="idioma">
+          <summary><span class="solo-lectores">Idioma: </span>( ES )
+            <svg width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="currentColor" aria-hidden="true"><path d="M.5.5 4 4 7.5.5"/></svg>
+          </summary>
+          <ul>
+            <li><a href="#" hreflang="ca" lang="ca">CA</a></li>
+            <li><a href="#" hreflang="en" lang="en">EN</a></li>
+          </ul>
+        </details>
+        <a class="solo-ordenador" href="#">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== ENTRADA ===================== -->
+    <section class="entrada contenedor" aria-labelledby="titulo-pagina">
+      <h1 class="solo-lectores" id="titulo-pagina">Tratamientos</h1>
+      <p class="entradilla">En Cabina no eliges el tratamiento que más te gusta de la carta. Primero evaluamos lo que tu piel necesita de verdad para diseñar una estrategia personalizada según tus objetivos. Lo que hemos llamado «Facialismo Funcional».</p>
+      <!-- Foto provisional: la de la maqueta es de referencia -->
+      <img class="entrada-foto" src="img/higiene-facial.webp" alt="" width="1080" height="1350">
+    </section>
+
+    <!-- ===================== NUEVOS CLIENTES ===================== -->
+    <!-- Va pegado a la foto: 16 px y la línea negra -->
+    <section class="contenedor" aria-label="Nuevos clientes" style="margin-top: var(--espacio-s)">
+      <div class="bloque-linea rejilla">
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabeza">
+            <p>Nuevos Clientes</p>
+            <div class="tarjeta-nombre">
+              <h2 class="titulo">Primera visita</h2>
+              <p class="titulo">110€</p>
+            </div>
+          </div>
+          <p>Todo empieza aquí. Conocemos a fondo tu piel, tus hábitos y tus preocupaciones, y hacemos un primer facial para preparar tu piel para lo que viene. Después recibirás tu plan personalizado, con tu rutina y tu calendario de visitas, y contarás con seguimiento digital completo.</p>
+          <div class="tarjeta-pie">
+            <p class="etiqueta">Duración:<br>entre 90 y 120 min</p>
+            <div class="botones">
+              <a class="boton" href="#">Reserva</a>
+              <button class="boton boton-contorno" type="button" data-abre="panel-pv">Saber más<span class="solo-lectores"> sobre la primera visita</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabeza">
+            <p>Nuevos Clientes</p>
+            <div class="tarjeta-nombre">
+              <h2 class="titulo">Consulta de skincare online</h2>
+              <p class="titulo">65€</p>
+            </div>
+          </div>
+          <p>Lo mismo que la primera visita, sin facial y centrado solo en tu rutina. Repasamos tu historial y los productos que usas, y te diseñamos una rutina a medida, con seguimiento digital desde la app de Cabina.</p>
+          <div class="tarjeta-pie">
+            <p class="etiqueta">Duración:<br>30 min</p>
+            <div class="botones">
+              <a class="boton" href="#">Reserva</a>
+              <button class="boton boton-contorno" type="button" data-abre="panel-consulta">Saber más<span class="solo-lectores"> sobre la consulta online</span></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== FACIALES CORRECTIVOS ===================== -->
+    <section class="bloque contenedor" aria-labelledby="titulo-correctivos">
+      <div class="bloque-linea">
+        <div class="intro">
+          <p>Clientes Recurrentes</p>
+          <h2 class="titulo" id="titulo-correctivos">Faciales correctivos</h2>
+          <p>Nuestros faciales correctivos trabajan la piel con un estímulo y un fin concretos. En la primera visita valoramos qué tratamiento, o qué combinación, se ajusta mejor a tus objetivos y a tu tipo de piel. Si el estado de tu piel lo permite ese día, podemos complementar el tratamiento con <a class="enlace" href="#complementos">técnicas secundarias</a> para potenciar los resultados.</p>
+        </div>
+
+        <div class="rejilla">
+          <article class="tarjeta">
+            <div class="tarjeta-nombre">
+              <h3 class="titulo">Higiene</h3>
+              <p class="titulo">85€</p>
+            </div>
+            <p>La esencia del oficio de facialista. Una limpieza profunda que elimina impurezas y congestión, y trata la piel para mejorar su hidratación, su luminosidad y su función barrera.</p>
+            <p class="suave">Puede complementarse con: Dermaplaning · Microdermoabrasión · Oxigenoterapia · Masaje Facial</p>
+            <div class="tarjeta-pie">
+              <p class="etiqueta">Duración:<br>45–60 min</p>
+              <div class="botones">
+                <a class="boton" href="#">Reserva</a>
+                <button class="boton boton-contorno" type="button" data-abre="panel-higiene">Saber más<span class="solo-lectores"> sobre la higiene</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-nombre">
+              <h3 class="titulo">Peeling</h3>
+              <p class="titulo">110€</p>
+            </div>
+            <p>Exfoliación química avanzada con ácidos elegidos para tu tipo de piel, para mejorar textura, tono y luminosidad.</p>
+            <p class="suave">Puede complementarse con: Dermaplaning · Microdermoabrasión · Oxigenoterapia</p>
+            <div class="tarjeta-pie">
+              <p class="etiqueta">Duración:<br>35–45 min</p>
+              <div class="botones">
+                <a class="boton" href="#">Reserva</a>
+                <button class="boton boton-contorno" type="button" data-abre="panel-peeling">Saber más<span class="solo-lectores"> sobre el peeling</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-nombre">
+              <h3 class="titulo">Microneedling</h3>
+              <p class="titulo">120€</p>
+            </div>
+            <p>Terapia de inducción de colágeno: aparatología con microagujas que estimula la regeneración de la piel para mejorar textura, poros, marcas, líneas finas…</p>
+            <p class="suave">Puede complementarse con: Dermaplaning</p>
+            <div class="tarjeta-pie">
+              <p class="etiqueta">Duración:<br>45 min</p>
+              <div class="botones">
+                <a class="boton" href="#">Reserva</a>
+                <button class="boton boton-contorno" type="button" data-abre="panel-microneedling">Saber más<span class="solo-lectores"> sobre el microneedling</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-nombre">
+              <h3 class="titulo">Peeling + Microneedling</h3>
+              <p class="titulo">150€</p>
+            </div>
+            <p>Peeling químico y terapia de inducción de colágeno en la misma sesión. Nuestro facial más avanzado para trabajar a fondo la textura, el tono y la calidad de tu piel.</p>
+            <p class="suave">Puede complementarse con: Dermaplaning</p>
+            <div class="tarjeta-pie">
+              <p class="etiqueta">Duración:<br>60–70 min</p>
+              <div class="botones">
+                <a class="boton" href="#">Reserva</a>
+                <button class="boton boton-contorno" type="button" data-abre="panel-peeling-mn">Saber más<span class="solo-lectores"> sobre peeling + microneedling</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMPLEMENTOS ===================== -->
+    <!-- Lista tipo carta: nombre a la izquierda, descripción y precio a la derecha -->
+    <section class="bloque contenedor" id="complementos" aria-labelledby="titulo-complementos">
+      <div class="bloque-linea">
+        <div class="intro">
+          <h2 class="titulo" id="titulo-complementos">Complementos</h2>
+          <p>Estas técnicas pueden potenciar los resultados y mejorar tu experiencia en cabina. Solo las añadimos si las recomendamos tras valorar tu piel ese día.</p>
+        </div>
+
+        <dl class="lista">
+          <div class="lista-fila">
+            <dt class="etiqueta">Dermaplaning</dt>
+            <dd><p>Exfoliación mecánica con una cuchilla quirúrgica que, además de retirar células muertas, elimina el vello fino. Ese es su gran valor: la piel se ve más lisa y luminosa al instante, y el maquillaje se asienta mejor.</p><span class="etiqueta">+15€</span></dd>
+          </div>
+          <div class="lista-fila">
+            <dt class="etiqueta">Microdermoabrasión</dt>
+            <dd><p>Exfoliación mecánica con punta de diamante que pule la superficie de la piel. Da un efecto inmediato, va muy bien en pieles engrosadas y es un gran complemento para las higienes faciales.</p><span class="etiqueta">+15€</span></dd>
+          </div>
+          <div class="lista-fila">
+            <dt class="etiqueta">Oxigenoterapia</dt>
+            <dd><p>Tratamiento no invasivo en formato mascarilla, basado en una reacción controlada que libera oxígeno sobre la piel. Aporta luminosidad y una sensación de piel fresca y revitalizada, y es un buen complemento para pieles apagadas o congestionadas.</p><span class="etiqueta">+30€</span></dd>
+          </div>
+          <div class="lista-fila">
+            <dt class="etiqueta">Masaje Facial</dt>
+            <dd><p>Regala a tu facial 15 minutos más: un masaje de rostro, cuello y escote que relaja, esculpe y ayuda a drenar.</p><span class="etiqueta">+25€</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== FACIALES FLASH ===================== -->
+    <section class="bloque contenedor" aria-labelledby="titulo-flash">
+      <div class="bloque-linea">
+        <div class="intro">
+          <p>Clientes Nuevos o Recurrentes</p>
+          <h2 class="titulo" id="titulo-flash">Faciales flash</h2>
+          <p>Faciales de efecto inmediato, pensados para un evento u ocasión especial. No se centran en la limpieza profunda, sino en combinaciones concretas de técnicas que dan un resultado rápido, visible y sin tiempo de recuperación.</p>
+          <p class="suave">Si todavía no eres cliente, puedes reservarlos sin primera visita. Antes, haremos una valoración previa por vía digital para asegurarnos de que tu piel está en condiciones de recibir el facial.</p>
+        </div>
+
+        <div class="rejilla">
+          <article class="tarjeta">
+            <div class="tarjeta-nombre">
+              <h3 class="titulo">Glow</h3>
+              <p class="titulo">115€</p>
+            </div>
+            <p>Dermaplaning y Oxigenoterapia para una piel lisa y luminosa al momento.</p>
+            <div class="tarjeta-pie">
+              <p class="etiqueta">Duración:<br>35–40 min</p>
+              <div class="botones">
+                <a class="boton" href="#">Reserva</a>
+                <button class="boton boton-contorno" type="button" data-abre="panel-glow">Saber más<span class="solo-lectores"> sobre el facial Glow</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-nombre">
+              <h3 class="titulo">Lift</h3>
+              <p class="titulo">125€</p>
+            </div>
+            <p>Masaje reafirmante con guantes de microcorrientes y mascarilla tensora para un efecto de firmeza inmediato.</p>
+            <div class="tarjeta-pie">
+              <p class="etiqueta">Duración:<br>50–65 min</p>
+              <div class="botones">
+                <a class="boton" href="#">Reserva</a>
+                <button class="boton boton-contorno" type="button" data-abre="panel-lift">Saber más<span class="solo-lectores"> sobre el facial Lift</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CADA CASO, SU ESTRATEGIA ===================== -->
+    <section class="bloque contenedor" aria-labelledby="titulo-estrategia">
+      <div class="bloque-linea">
+        <div class="intro">
+          <h2 class="titulo" id="titulo-estrategia">Cada caso, su estrategia</h2>
+          <p>En nuestra carta no encontrarás un bono para quien se casa ni un programa cerrado para la piel con tendencia acneica. Cada persona llega con una piel, unos objetivos y unos plazos distintos, y un mismo protocolo rara vez sirve para todos. Por eso diseñamos la secuencia de tratamientos de cada caso a medida, a partir de la primera visita. Y entre visita y visita seguimos contigo: desde la app de Cabina tienes seguimiento digital para cualquier duda o ajuste que necesite tu piel.</p>
+          <p>Si tu plan incluye varias sesiones, puedes elegir cómo pagarlo:</p>
+        </div>
+
+        <div class="rejilla">
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <p>Por adelantado</p>
+              <h3 class="titulo">−10 %</h3>
+            </div>
+            <p>Pagas todas las sesiones de tu plan al empezar y tienes un 10 % de descuento en todas. Las sesiones se usan dentro del plazo que acordamos.</p>
+          </article>
+          <article class="tarjeta">
+            <div class="tarjeta-cabeza">
+              <p>En cada visita</p>
+              <h3 class="titulo">−5 %</h3>
+            </div>
+            <p>Pagas cada sesión al venir, con un 5 % de descuento mientras mantengas las fechas de tu plan. Si las cumples todas, la última sesión tiene un 10 %.</p>
+          </article>
+        </div>
+
+        <div class="botones" style="margin-top: var(--espacio-l)">
+          <a class="boton" href="#">Reserva</a>
+          <button class="boton boton-contorno" type="button" data-abre="panel-planes">Saber más<span class="solo-lectores"> sobre planes y descuentos</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== REGALA CABINA ===================== -->
+    <section class="bloque contenedor" aria-labelledby="titulo-regala">
+      <div class="bloque-linea">
+        <div class="intro">
+          <p>Tarjeta regalo</p>
+          <h2 class="titulo" id="titulo-regala">Regala Cabina</h2>
+          <p>Regala el primer paso hacia una piel mejor cuidada, o un facial para una ocasión especial.</p>
+        </div>
+
+        <div class="rejilla rejilla-tres">
+          <!-- Las pastillas son botones de radio: el texto de debajo cambia según la opción (cabina.css) -->
+          <article class="tarjeta" data-regalo>
+            <h3 class="titulo">Primera visita</h3>
+            <fieldset class="opciones">
+              <legend class="solo-lectores">Formato de la primera visita</legend>
+              <label class="opcion"><input type="radio" name="regalo-pv" value="pv" data-panel="panel-pv" checked><span>En persona · 110€</span></label>
+              <label class="opcion"><input type="radio" name="regalo-pv" value="consulta" data-panel="panel-consulta"><span>Online · 65€</span></label>
+            </fieldset>
+            <p class="texto-opcion" data-opcion="pv">El mejor punto de partida: conocemos su piel a fondo, hacemos un primer facial y diseñamos un plan a medida, con seguimiento digital incluido.</p>
+            <p class="texto-opcion" data-opcion="consulta">Una consulta de skincare por videollamada: repasamos su rutina y le diseñamos una a medida, con seguimiento digital incluido.</p>
+            <div class="tarjeta-pie">
+              <button class="boton boton-contorno" type="button" data-abre-opcion>Saber más<span class="solo-lectores"> sobre regalar una primera visita</span></button>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-nombre">
+              <h3 class="titulo">Higiene adaptada</h3>
+              <p class="titulo">100€</p>
+            </div>
+            <p>Nuestra higiene, adaptada a su piel, con un complemento incluido según lo que necesite ese día.</p>
+            <div class="tarjeta-pie">
+              <button class="boton boton-contorno" type="button" data-abre="panel-regalo-higiene">Saber más<span class="solo-lectores"> sobre regalar la higiene adaptada</span></button>
+            </div>
+          </article>
+
+          <article class="tarjeta" data-regalo>
+            <h3 class="titulo">Facial flash</h3>
+            <fieldset class="opciones">
+              <legend class="solo-lectores">Facial flash para regalar</legend>
+              <label class="opcion"><input type="radio" name="regalo-flash" value="glow" data-panel="panel-glow" checked><span>Glow · 115€</span></label>
+              <label class="opcion"><input type="radio" name="regalo-flash" value="lift" data-panel="panel-lift"><span>Lift · 125€</span></label>
+            </fieldset>
+            <p class="texto-opcion" data-opcion="glow">Dermaplaning y Oxigenoterapia para una piel lisa y luminosa al momento.</p>
+            <p class="texto-opcion" data-opcion="lift">Masaje reafirmante con guantes de microcorrientes y mascarilla tensora para un efecto de firmeza inmediato.</p>
+            <div class="tarjeta-pie">
+              <button class="boton boton-contorno" type="button" data-abre-opcion>Saber más<span class="solo-lectores"> sobre regalar un facial flash</span></button>
+            </div>
+          </article>
+        </div>
+
+        <p style="margin-top: var(--espacio-xl)">Si la persona ya es cliente de Cabina, <a class="enlace" href="#">contáctanos</a>.</p>
+        <div class="botones" style="margin-top: var(--espacio-m)">
+          <a class="boton" href="#">Pide tu tarjeta regalo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NOTAS ===================== -->
+    <section class="bloque contenedor" aria-label="Condiciones">
+      <div class="bloque-linea notas">
+        <div>
+          <h2 class="etiqueta">Reservas</h2>
+          <p>Para reservar te pedimos una señal de 20€, que descontamos del precio final. Si no puedes venir, te agradecemos que nos avises con al menos 24 horas de antelación: así podemos ofrecer tu hueco a otra persona. En cancelaciones con menos margen o ausencias sin aviso, la señal no se devuelve.</p>
+        </div>
+        <div>
+          <h2 class="etiqueta">Precios y duraciones</h2>
+          <p>IVA incluido. Las duraciones son orientativas.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="pie contenedor etiqueta">
+    <div class="pie-columnas">
+      <ul>
+        <li>CBN–BCN</li>
+        <li>St. Cristòfol 19, Barcelona</li>
+        <li class="suave">Solo con cita previa</li>
+      </ul>
+      <ul>
+        <li><a href="tel:+34695242425">695 242 425</a></li>
+        <li><a href="#">cabinabarcelona.com</a></li>
+      </ul>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+      </ul>
+      <ul>
+        <li><a href="#">Aviso legal</a></li>
+        <li><a href="#">Privacidad</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+    <p class="pie-legal suave">© 2026 Cabina. Todos los derechos reservados.</p>
+  </footer>
+
+
+  <!-- =========================================================
+       PANELES «SABER MÁS»
+       Cada <dialog> se abre con el botón que lleva su id en data-abre.
+       Para cambiar un texto, cámbialo aquí.
+       ========================================================= -->
+
+  <dialog class="panel" id="panel-pv" aria-labelledby="panel-pv-t">
+    <div class="panel-barra etiqueta"><span>Nuevos clientes</span><button class="panel-cerrar etiqueta" type="button" data-cierra>Cerrar</button></div>
+    <div class="panel-cuerpo">
+      <header><h2 class="titulo" id="panel-pv-t">Primera visita</h2><p class="etiqueta">110€ · entre 90 y 120 min</p></header>
+      <dl>
+        <div><dt class="etiqueta">Qué incluye</dt><dd>
+          <p>Conocemos a fondo tu piel, tus hábitos y tus preocupaciones, y revisamos tu rutina actual, porque lo que haces cada día en casa es lo que más pesa en tus resultados a largo plazo.</p>
+          <p>Hacemos un primer facial para conocer el estado real de tu piel y prepararla para el protocolo que empezaremos juntos, y tomamos fotos para poder medir tu progreso.</p>
+          <p>Después recibirás tu plan personalizado: tu rutina con los pasos exactos y varias opciones de producto, y un calendario de visitas ajustado a tu caso. Todo estará en la app de Cabina, donde además contarás con seguimiento digital para cualquier duda o ajuste que necesites. Porque el trabajo de un facialista no termina en cabina: es estar ahí siempre que tu piel lo necesite.</p>
+        </dd></div>
+        <div><dt class="etiqueta">Para quién</dt><dd><p>Para cualquier persona que quiera empezar un proceso de cambio y mejora de su piel, y hacerlo bien: sentando unas bases sólidas junto a un profesional sobre las que construir una nueva rutina de skincare y un plan de tratamientos correctivos.</p></dd></div>
+      </dl>
+      <div class="botones"><a class="boton" href="#">Reserva</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="panel" id="panel-consulta" aria-labelledby="panel-consulta-t">
+    <div class="panel-barra etiqueta"><span>Nuevos clientes</span><button class="panel-cerrar etiqueta" type="button" data-cierra>Cerrar</button></div>
+    <div class="panel-cuerpo">
+      <header><h2 class="titulo" id="panel-consulta-t">Consulta de skincare online</h2><p class="etiqueta">65€ · 30 min</p></header>
+      <dl>
+        <div><dt class="etiqueta">Qué incluye</dt><dd>
+          <p>Una videollamada de 30 minutos en la que repasamos tu historial, tus hábitos y tus preocupaciones. Abrimos tu ficha, revisamos los productos que usas y diseñamos tu rutina con los pasos exactos y varias opciones de producto.</p>
+          <p>Tendrás acceso a la app de Cabina, donde encontrarás toda la información y contarás con seguimiento digital para cualquier duda o ajuste.</p>
+        </dd></div>
+        <div><dt class="etiqueta">Para quién</dt><dd><p>Para quien quiere mejorar su piel desde casa, vive fuera de Barcelona o prefiere empezar por la rutina antes que por los tratamientos en cabina.</p></dd></div>
+        <div><dt class="etiqueta">Cómo prepararte</dt><dd><p>Te pediremos fotos de tu piel con buena luz antes de la consulta, y después cada mes, para ir viendo tu progreso.</p></dd></div>
+        <div><dt class="etiqueta">Qué no incluye</dt><dd><p>Ningún tratamiento en cabina: nos centramos únicamente en lo cosmético.</p></dd></div>
+      </dl>
+      <div class="botones"><a class="boton" href="#">Reserva</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="panel" id="panel-higiene" aria-labelledby="panel-higiene-t">
+    <div class="panel-barra etiqueta"><span>Faciales correctivos</span><button class="panel-cerrar etiqueta" type="button" data-cierra>Cerrar</button></div>
+    <div class="panel-cuerpo">
+      <header><h2 class="titulo" id="panel-higiene-t">Higiene</h2><p class="etiqueta">85€ · 45–60 min</p></header>
+      <dl>
+        <div><dt class="etiqueta">Qué incluye</dt><dd><p>Doble limpieza con masaje, exfoliación suave (enzimática o química), espátula ultrasónica, extracciones manuales y con extractor, mascarilla personalizada, infusión de activos con aerógrafo y productos de sellado.</p></dd></div>
+        <div><dt class="etiqueta">Para quién</dt><dd><p>Cualquier piel puede beneficiarse de este ritual. La polución, el maquillaje, el sebo o una limpieza diaria mejorable se acumulan, y una limpieza profunda en cabina mejora el aspecto general de tu piel. Es especialmente útil si tienes poros obstruidos, congestión, puntos negros o piel grasa con textura, o si te preocupan los filamentos sebáceos de la zona T (son una estructura natural que siempre vuelve a aparecer, pero con limpiezas regulares se pueden controlar).</p></dd></div>
+        <div><dt class="etiqueta">Qué puedes esperar</dt><dd><p>Una piel más limpia, luminosa y jugosa desde el primer día. En pieles que necesitan extracciones, se nota un cambio importante en la textura y en el tamaño visible del poro. Las zonas de extracción pueden quedar algo enrojecidas durante las siguientes 12–48 horas.</p></dd></div>
+      </dl>
+      <div class="botones"><a class="boton" href="#">Reserva</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="panel" id="panel-peeling" aria-labelledby="panel-peeling-t">
+    <div class="panel-barra etiqueta"><span>Faciales correctivos</span><button class="panel-cerrar etiqueta" type="button" data-cierra>Cerrar</button></div>
+    <div class="panel-cuerpo">
+      <header><h2 class="titulo" id="panel-peeling-t">Peeling</h2><p class="etiqueta">110€ · 35–45 min</p></header>
+      <dl>
+        <div><dt class="etiqueta">Qué incluye</dt><dd><p>Doble limpieza con masaje, preparación de la piel, aplicación del peeling y extracciones si son necesarias. Según el tipo de peeling, terminamos con una mascarilla y productos de sellado, o no aplicamos nada más: algunos peelings siguen actuando después de la sesión, y en ese caso te daremos indicaciones para dejarlo actuar en casa.</p></dd></div>
+        <div><dt class="etiqueta">Para quién</dt><dd><p>Es un facial de carácter más correctivo y con un estímulo más fuerte. Indicado para pieles que quieren mejorar su textura, afinar poros y ganar luminosidad, o que tienen preocupaciones relacionadas con la pigmentación o el acné.</p></dd></div>
+        <div><dt class="etiqueta">Qué puedes esperar</dt><dd><p>De manera inmediata notarás una piel más lisa y luminosa. Hecho en una secuencia de sesiones, verás cambios en tu preocupación concreta: tono, textura, pigmentación, tendencia acneica… Según el tipo de peeling, es normal sentir tirantez, algo de descamación o un poco más de sensibilidad los días siguientes; lo hablaremos en cabina según tu caso. Requiere un compromiso de cuidado en casa, sobre todo con la protección solar.</p></dd></div>
+        <div><dt class="etiqueta">Cuándo no se realiza</dt><dd><p>Como todos nuestros tratamientos, se realiza siempre sobre una piel sana y preparada. Si hay alguna alteración activa, lo pospondremos.</p></dd></div>
+      </dl>
+      <div class="botones"><a class="boton" href="#">Reserva</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="panel" id="panel-microneedling" aria-labelledby="panel-microneedling-t">
+    <div class="panel-barra etiqueta"><span>Faciales correctivos</span><button class="panel-cerrar etiqueta" type="button" data-cierra>Cerrar</button></div>
+    <div class="panel-cuerpo">
+      <header><h2 class="titulo" id="panel-microneedling-t">Microneedling</h2><p class="etiqueta">120€ · 45 min</p></header>
+      <dl>
+        <div><dt class="etiqueta">Qué incluye</dt><dd><p>Doble limpieza con masaje. Después desinfectamos la piel y realizamos microneedling con técnicas y profundidades adaptadas a tu caso, usando una solución estéril con ácido hialurónico como medio de deslizamiento y activo transepidérmico. Al terminar no aplicamos nada más: después de un microneedling, lo mejor es dejar la piel tranquila.</p></dd></div>
+        <div><dt class="etiqueta">Para quién</dt><dd><p>Es un facial de carácter más correctivo y con un estímulo más fuerte. Prácticamente cualquier piel es buena candidata si tu objetivo es mejorar su calidad. Puede ayudar con los poros, las marcas de acné, las líneas finas, la luminosidad y, de forma superficial, la firmeza.</p></dd></div>
+        <div><dt class="etiqueta">Qué puedes esperar</dt><dd><p>Justo después, rojez y tirantez parecidas a una quemadura solar leve. Los resultados se construyen poco a poco y son acumulativos: a partir de la cuarta sesión aproximadamente empiezan a notarse de verdad. Una piel más uniforme, más lisa y más luminosa, de esas que hacen que te pregunten qué te has hecho. Y si eres constante, la calidad de tu piel seguirá mejorando cada vez más.</p></dd></div>
+        <div><dt class="etiqueta">Frecuencia orientativa</dt><dd><p>Empezamos con un protocolo de introducción, normalmente 4 sesiones cada 4–6 semanas. Según los resultados, lo alargamos o pasamos a mantenimiento, que suele ser de 3–4 sesiones al año.</p></dd></div>
+        <div><dt class="etiqueta">Cuándo no se realiza</dt><dd><p>Como todos nuestros tratamientos, se realiza siempre sobre una piel sana y preparada. Si hay alguna alteración activa, lo pospondremos.</p></dd></div>
+      </dl>
+      <div class="botones"><a class="boton" href="#">Reserva</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="panel" id="panel-peeling-mn" aria-labelledby="panel-peeling-mn-t">
+    <div class="panel-barra etiqueta"><span>Faciales correctivos</span><button class="panel-cerrar etiqueta" type="button" data-cierra>Cerrar</button></div>
+    <div class="panel-cuerpo">
+      <header><h2 class="titulo" id="panel-peeling-mn-t">Peeling + Microneedling</h2><p class="etiqueta">150€ · 60–70 min</p></header>
+      <dl>
+        <div><dt class="etiqueta">Qué incluye</dt><dd><p>Doble limpieza con masaje, peeling químico, desinfección de la piel y microneedling. Al terminar no aplicamos nada más.</p></dd></div>
+        <div><dt class="etiqueta">Beneficios</dt><dd><p>Reúne lo mejor de las dos técnicas en una sola sesión. El peeling renueva la superficie de la piel y mejora el tono, la luminosidad y la textura. El microneedling estimula su regeneración desde dentro para trabajar poros, marcas y líneas finas. Juntos suponen el estímulo más completo de nuestra carta para mejorar la calidad de tu piel.</p></dd></div>
+        <div><dt class="etiqueta">Para quién</dt><dd><p>Es un facial de carácter correctivo y con el estímulo más fuerte de nuestra carta: el más intenso y avanzado. Solo para pieles que ya han tolerado peeling y microneedling por separado y que sabemos que pueden recibir un estímulo más fuerte.</p></dd></div>
+        <div><dt class="etiqueta">Qué puedes esperar</dt><dd><p>Rojez durante 24–72 horas y posible descamación leve. Los resultados se construyen sesión a sesión y son acumulativos. Requiere cuidados en casa y protección solar estricta durante los días siguientes.</p></dd></div>
+        <div><dt class="etiqueta">Cuándo no se realiza</dt><dd><p>Como todos nuestros tratamientos, se realiza siempre sobre una piel sana y preparada. Si hay alguna alteración activa, lo pospondremos.</p></dd></div>
+      </dl>
+      <div class="botones"><a class="boton" href="#">Reserva</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="panel" id="panel-glow" aria-labelledby="panel-glow-t">
+    <div class="panel-barra etiqueta"><span>Faciales flash</span><button class="panel-cerrar etiqueta" type="button" data-cierra>Cerrar</button></div>
+    <div class="panel-cuerpo">
+      <header><h2 class="titulo" id="panel-glow-t">Glow</h2><p class="etiqueta">115€ · 35–40 min</p></header>
+      <dl>
+        <div><dt class="etiqueta">Qué incluye</dt><dd><p>Doble limpieza con masaje, Dermaplaning, Oxigenoterapia y productos de sellado.</p></dd></div>
+        <div><dt class="etiqueta">Para quién</dt><dd><p>Para un evento o cualquier momento en que quieras una piel más luminosa sin tiempo de recuperación.</p></dd></div>
+        <div><dt class="etiqueta">Qué puedes esperar</dt><dd><p>Una piel más lisa y luminosa al salir de cabina, y un maquillaje que se asienta mejor.</p></dd></div>
+        <div><dt class="etiqueta">Qué no incluye</dt><dd><p>Extracciones, espátula ultrasónica ni los pasos de limpieza profunda de los faciales correctivos, que pueden dejar la piel más permeable y sensible. Así evitamos rojeces.</p></dd></div>
+      </dl>
+      <div class="botones"><a class="boton" href="#">Reserva</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="panel" id="panel-lift" aria-labelledby="panel-lift-t">
+    <div class="panel-barra etiqueta"><span>Faciales flash</span><button class="panel-cerrar etiqueta" type="button" data-cierra>Cerrar</button></div>
+    <div class="panel-cuerpo">
+      <header><h2 class="titulo" id="panel-lift-t">Lift</h2><p class="etiqueta">125€ · 50–65 min</p></header>
+      <dl>
+        <div><dt class="etiqueta">Qué incluye</dt><dd><p>Doble limpieza con masaje, masaje reafirmante con guantes de microcorrientes, mascarilla tensora con péptidos y productos de sellado.</p></dd></div>
+        <div><dt class="etiqueta">Para quién</dt><dd><p>Para cuando buscas un efecto flash de firmeza: un rostro o un óvalo facial mejor definido y drenado antes de un evento.</p></dd></div>
+        <div><dt class="etiqueta">Qué puedes esperar</dt><dd><p>Un efecto tensor visible al salir de cabina, de carácter temporal.</p></dd></div>
+        <div><dt class="etiqueta">Qué no incluye</dt><dd><p>Extracciones, espátula ultrasónica ni los pasos de limpieza profunda de los faciales correctivos, que pueden dejar la piel más permeable y sensible. Así evitamos rojeces.</p></dd></div>
+      </dl>
+      <div class="botones"><a class="boton" href="#">Reserva</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="panel" id="panel-planes" aria-labelledby="panel-planes-t">
+    <div class="panel-barra etiqueta"><span>Cada caso, su estrategia</span><button class="panel-cerrar etiqueta" type="button" data-cierra>Cerrar</button></div>
+    <div class="panel-cuerpo">
+      <header><h2 class="titulo" id="panel-planes-t">Planes y descuentos</h2><p class="etiqueta">Premiamos tu constancia</p></header>
+      <dl>
+        <div><dt class="etiqueta">Por qué premiamos la constancia</dt><dd><p>Cada plan está diseñado con una cadencia concreta, porque de ella dependen los resultados. Si la cumples, tu satisfacción será mayor y nuestro trabajo estará a la altura de lo que creemos que debe ser. Con estos descuentos queremos ayudarte a mantener el ritmo de tu plan.</p></dd></div>
+        <div><dt class="etiqueta">Por adelantado · −10 %</dt><dd>
+          <p>Pagas todas las sesiones de tu plan al empezar y tienes un 10 % de descuento en todas. Las sesiones se usan dentro del plazo que acordamos contigo; las que no se usen en ese plazo se pierden.</p>
+          <p>Si somos nosotros quienes aplazamos una sesión porque tu piel no está en condiciones, adaptamos el plazo sin problema.</p>
+        </dd></div>
+        <div><dt class="etiqueta">En cada visita · −5 %</dt><dd>
+          <p>Pagas cada sesión al venir, con un 5 % de descuento mientras mantengas las fechas de tu plan. Si las cumples todas, la última sesión tiene un 10 % de descuento.</p>
+          <p>Si te saltas una sesión o te retrasas más allá del margen acordado, el descuento deja de aplicarse en el resto de sesiones de tu plan. Por supuesto, puedes seguir viniendo y completarlo a precio de carta.</p>
+        </dd></div>
+      </dl>
+      <div class="botones"><a class="boton" href="#">Reserva</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="panel" id="panel-regalo-higiene" aria-labelledby="panel-regalo-higiene-t">
+    <div class="panel-barra etiqueta"><span>Tarjeta regalo</span><button class="panel-cerrar etiqueta" type="button" data-cierra>Cerrar</button></div>
+    <div class="panel-cuerpo">
+      <header><h2 class="titulo" id="panel-regalo-higiene-t">Higiene adaptada</h2><p class="etiqueta">100€ · tarjeta regalo</p></header>
+      <dl>
+        <div><dt class="etiqueta">Qué incluye</dt><dd>
+          <p>Nuestra higiene completa, adaptada a la piel de quien la recibe: doble limpieza con masaje, exfoliación suave, espátula ultrasónica, extracciones, mascarilla personalizada, infusión de activos con aerógrafo y productos de sellado.</p>
+          <p>Además, incluye un complemento a elegir según el estado de su piel: Dermaplaning, Microdermoabrasión o Masaje Facial.</p>
+        </dd></div>
+        <div><dt class="etiqueta">Para quién</dt><dd><p>Para regalar a alguien que quiere estrenarse en Cabina con un facial completo.</p></dd></div>
+        <div><dt class="etiqueta">Antes de la cita</dt><dd><p>Si es su primera vez en Cabina, haremos una valoración previa por vía digital para asegurarnos de que su piel está en condiciones de recibir el facial.</p></dd></div>
+      </dl>
+      <div class="botones"><a class="boton" href="#">Pide tu tarjeta regalo</a></div>
+    </div>
+  </dialog>
+
+  <script src="tratamientos.js"></script>
+</body>
+</html>

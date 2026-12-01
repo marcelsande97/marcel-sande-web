@@ -27,7 +27,15 @@
 - Nunca una palabra sola en la última línea: `text-wrap: pretty` en p, li, dd, h2 y h3 (junto a `body`). Revisarlo al cambiar anchos de caja o textos.
 - Signos ¿? y paréntesis se pegan a la palabra: envolverlos en `<span class="abre">` / `<span class="cierra">`.
 
-## Estructura de la página de tratamiento
+## Estética nueva (diciembre 2026): `tratamientos.html` + `cabina.css` + `tratamientos.js`
+- Referencias: Figma «CABINA», frame «MacBook Pro 14" – 2» (maqueta de Tratamientos), moodboard a su izquierda y SSENSE. Contenido: artefacto «Carta de servicios · Cabina» (https://claude.ai/artifact/Gy5c6CVbrPdK5jwWnRDwKo).
+- Sustituirá a la estética negra: `higiene-facial.html` sigue con `estilos.css` hasta que se migre. Las páginas nuevas enlazan `cabina.css`.
+- Marca CABINA, logo «CBN–BCN» (Sequel, `--titulo`) centrado en la cabecera. Web blanca (`--fondo` #fff, `--tinta` #000, `--tinta-suave` #6b6b6b), líneas negras a todo el ancho abriendo cada bloque.
+- Tipos (de pago, en `fuentes/`): **Sequel Sans Book Display** (`--sans`, siempre en MAYÚSCULAS, letras 0,05em) y **Times Eighteen** (`--serif`). Solo cuatro tamaños: `--texto` 15 (Times, interlineado 1,18), `--etiqueta` 13 (Sequel), `--titulo` 24 (Sequel), `--entradilla` 40 (Times, solo la frase de arriba).
+- Margen lateral 31 px (`--margen`), tarjetas en dos columnas de máx. 570 px; pastillas 114×40: negra «Reserva», contorno «Saber más» (se invierten al pasar el ratón).
+- «Saber más» abre un `<dialog class="panel">` que entra desde la derecha; los textos de cada panel están en el HTML. Regala Cabina: pastillas que son radios, el texto cambia con `:has` sin JS.
+
+## Estructura de la página de tratamiento (estética anterior)
 1. **Cabecera** siempre fija, sin línea, alta de `--alto-cabecera` (96 px; 64 px en móvil), del color del bloque que tiene debajo (el bloque vino lleva `data-cabecera="vino"`; el script lo copia en `<html data-barra>`; sin atributo = negra). Tres piezas en rejilla `1fr auto 1fr`: «Menú» a la izquierda, «CABINA» (Jubilee, `--titulo-seccion`) en el centro y «Reserva» a la derecha; «Menú» y «Reserva» son texto Grotesque a `--texto`, sin pastilla, subrayados al pasar el ratón. En ordenador van metidos un 6 % del ancho (`padding` 6vw). «Menú» (`.menu-boton`, cambia a «Cerrar») abre en todas las pantallas el panel bajo la barra: Tratamientos (desplegable con +, empieza cerrado), Manifiesto, Equipo, Contacto y abajo «ESP · ENG · CAT»; se cierra con «Cerrar», al elegir opción o con Esc. Ya no hay menú en fila ni botón «Reserva» anclado (`.reserva-fija` retirado).
 2. **Hero** (referencia: maqueta del autor): fondo negro, una pantalla de alto, solo el título «HIGIENE FACIAL» (Jubilee, `--titulo-seccion`, una línea; el resto de la página aún dice «Higiene básica») y debajo, a 12 px, la descripción (Grotesque `--texto`, interlineado 1,3; en ordenador en tres líneas marcadas con `<br class="salto">`, con «mejorando» al final de la segunda; en móvil se ignoran y la caja es de 50ch), todo centrado y algo por encima del tercio de arriba (`padding-top` `clamp(40px, 10vh, 120px)`). Sin foto ni botón. Misma relación que la cabecera: títulos 25 / texto 14 (diferencia notable, no gigante).
    - Lema: «Tratamiento diseñado para eliminar de forma eficaz y respetuosa las impurezas acumuladas en la piel, mejorando su aspecto y su salud.»
